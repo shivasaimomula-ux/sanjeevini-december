@@ -37,9 +37,31 @@ PUBCHEM_UA = os.environ.get("PUBCHEM_UA", "Anantham/1.0 (open medicinal-plant in
 MIN_OCCURRENCE_REFS = int(os.environ.get("MIN_OCCURRENCE_REFS", "1"))
 
 # HTTPS proxy CA bundle (agent sandbox). requests picks up HTTPS_PROXY from env; we
-# only need to point TLS verification at the bundle when it exists.
-_CA = Path("/root/.ccr/ca-bundle.crt")
-REQUESTS_VERIFY = str(_CA) if _CA.exists() else True
+# only need to point TLS verification at the bundle when it exists AND is readable.
+#
+# This must never crash at import time. On a non-root host (or any host where
+# /root is not traversable), Path.exists()/os.access() can raise PermissionError
+# rather than return False, so every filesystem probe is wrapped and failures fall
+# back cleanly to True (default system/certifi CA verification). An explicit bundle
+# can be forced via SANJEEVINI_CA_BUNDLE or the standard REQUESTS_CA_BUNDLE.
+def _resolve_ca_bundle() -> "str | bool":
+    override = os.environ.get("SANJEEVINI_CA_BUNDLE") or os.environ.get("REQUESTS_CA_BUNDLE")
+    candidates = [override] if override else ["/root/.ccr/ca-bundle.crt"]
+    for cand in candidates:
+        if not cand:
+            continue
+        try:
+            p = Path(cand)
+            if p.is_file() and os.access(p, os.R_OK):
+                return str(p)
+        except OSError:
+            # Unreadable/untraversable path (e.g. /root locked down): ignore and
+            # fall through to default verification rather than crash on import.
+            continue
+    return True
+
+
+REQUESTS_VERIFY = _resolve_ca_bundle()
 
 # Default solubility cutoff (tunable per-target knob, Stage 2).
 DEFAULT_LOGS_CUTOFF = float(os.environ.get("DEFAULT_LOGS_CUTOFF", "-3.5"))
