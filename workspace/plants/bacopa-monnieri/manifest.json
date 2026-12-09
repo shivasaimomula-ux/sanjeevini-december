@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "plant_id": "bacopa-monnieri",
+  "display_name": "Brahmi",
+  "scientific_name": "Bacopa monnieri",
+  "synonyms": ["Brahmi", "Water hyssop", "Herpestis monniera", "Bacopa monniera"],
+  "sources": {
+    "lotus": {
+      "enabled": true,
+      "taxon_property": "P225",
+      "taxon_value": "Bacopa monnieri",
+      "endpoint": "https://query.wikidata.org/sparql",
+      "limit": 250,
+      "order_by": "reference_count_desc"
+    },
+    "pubchem_fallback": {
+      "enabled": true,
+      "note": "Back-fill SMILES from LOTUS-carried PubChem CIDs when name->structure resolution fails",
+      "properties": ["IsomericSMILES", "CanonicalSMILES", "SMILES"],
+      "rate_limit_sleep_s": 0.2,
+      "user_agent": "Anantham/1.0 (open medicinal-plant informatics)"
+    }
+  },
+  "default_targets": ["nek2"],
+  "signature_actives": ["bacoside A", "bacopaside I", "quercetin"],
+  "leadopt_defaults": { "actives": ["quercetin", "bacoside A"], "threshold": 60, "max_records": 60, "top": 12 },
+  "seed_run": {
+    "enabled": true,
+    "run_label": "Dec-2026 live-compute benchmark",
+    "repo_commit": "6619852",
+    "artifacts": {
+      "stage1": "seed/stage1_library.json",
+      "stage4": "seed/stage4_docking.json",
+      "stage5": "seed/stage5_rescore.json",
+      "stage6": "seed/stage6_safety.json",
+      "stage7": "seed/stage7_hitfind.json",
+      "stage8": { "quercetin": "seed/stage8_leadopt_quercetin.json",
+                  "bacoside A": "seed/stage8_leadopt_bacosideA.json" }
+    }
+  },
+  "notes": "Signature bacosides (MW 700+) route to the need-excipient branch on solubility."
+}

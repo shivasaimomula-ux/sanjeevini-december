@@ -1,0 +1,267 @@
+{
+  "workflow": "2 \u00b7 NEK2 structure-based virtual screen (prototype)",
+  "generated_at": "2026-12-09T21:22:01.034277+00:00",
+  "target": {
+    "name": "NEK2 (NIMA-related kinase 2)",
+    "uniprot": "P51955",
+    "pdb_id": "2W5A",
+    "chain": "A",
+    "pocket": "box on crystallographic ADP",
+    "note": "Human NEK2 kinase, ADP-bound (ATP pocket). Box = crystallographic ADP."
+  },
+  "box": {
+    "center": [
+      -26.09,
+      11.03,
+      16.49
+    ],
+    "size": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "ref_atoms": 27
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "exhaustiveness": 8,
+    "seed": 42,
+    "ligand_3d": "RDKit ETKDGv3 seed 42 + MMFF",
+    "receptor": "OpenBabel, protonated pH 7.4, rigid"
+  },
+  "honesty": {
+    "scores": "predicted docking affinity (kcal/mol) \u2014 NOT measured Kd/IC50",
+    "free_energy": "MM-GB/PBSA rescoring is a further step; not computed here, not faked",
+    "control": "native ligand ADP re-docked as a positive control"
+  },
+  "positive_control": {
+    "name": "ADP (native, control)",
+    "docked": true,
+    "best_affinity_kcal_mol": -8.23,
+    "modes_kcal_mol": [
+      -8.23,
+      -8.18,
+      -7.94,
+      -7.91,
+      -7.74,
+      -7.69,
+      -7.68,
+      -7.46,
+      -7.4
+    ],
+    "method": "docking:AutoDock-Vina (vina 1.2.7)",
+    "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50"
+  },
+  "ranked": [
+    {
+      "name": "quercetin",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.69,
+      "modes_kcal_mol": [
+        -8.69,
+        -8.66,
+        -8.49,
+        -8.34,
+        -8.19,
+        -7.69,
+        -7.64,
+        -7.49,
+        -7.29
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.434,
+      "rank": 1
+    },
+    {
+      "name": "luteolin",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.54,
+      "modes_kcal_mol": [
+        -8.54,
+        -8.36,
+        -8.19,
+        -8.06,
+        -7.99,
+        -7.74,
+        -7.67,
+        -7.65,
+        -7.45
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.511,
+      "rank": 2
+    },
+    {
+      "name": "apigenin",
+      "docked": true,
+      "best_affinity_kcal_mol": -8.16,
+      "modes_kcal_mol": [
+        -8.16,
+        -8.0,
+        -7.93,
+        -7.8,
+        -7.57,
+        -7.45,
+        -7.43,
+        -7.31,
+        -7.25
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.632,
+      "rank": 3
+    },
+    {
+      "name": "4-hydroxybenzoic acid",
+      "docked": true,
+      "best_affinity_kcal_mol": -6.09,
+      "modes_kcal_mol": [
+        -6.09,
+        -5.99,
+        -5.65,
+        -5.52,
+        -5.3,
+        -5.18,
+        -5.04,
+        -4.91,
+        -4.82
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.61,
+      "rank": 7
+    },
+    {
+      "name": "loliolide",
+      "docked": true,
+      "best_affinity_kcal_mol": -5.85,
+      "modes_kcal_mol": [
+        -5.85,
+        -5.66,
+        -5.63,
+        -5.21,
+        -5.14,
+        -4.98,
+        -4.9,
+        -4.87,
+        -4.86
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.596,
+      "rank": 8
+    },
+    {
+      "name": "4-hydroxybenzyl alcohol",
+      "docked": true,
+      "best_affinity_kcal_mol": -5.79,
+      "modes_kcal_mol": [
+        -5.79,
+        -5.73,
+        -5.61,
+        -5.31,
+        -5.29,
+        -4.98,
+        -4.9,
+        -4.7,
+        -4.64
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.583,
+      "rank": 9
+    },
+    {
+      "name": "2-(3,4-dihydroxyphenyl)-ethyl-O-beta-D-glucopyranoside",
+      "docked": true,
+      "best_affinity_kcal_mol": -7.6,
+      "modes_kcal_mol": [
+        -7.6,
+        -7.55,
+        -7.47,
+        -7.36,
+        -7.3,
+        -7.02,
+        -6.46,
+        -6.4,
+        -6.04
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.359,
+      "rank": 4
+    },
+    {
+      "name": "(E)-3,4-dimethoxycinnamic acid",
+      "docked": true,
+      "best_affinity_kcal_mol": -6.57,
+      "modes_kcal_mol": [
+        -6.57,
+        -6.03,
+        -5.67,
+        -5.4,
+        -5.29,
+        -5.26,
+        -5.24,
+        -5.07,
+        -5.0
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.766,
+      "rank": 6
+    },
+    {
+      "name": "[(1R)-1-Vinylhexyl]beta-D-glucopyranoside",
+      "docked": true,
+      "best_affinity_kcal_mol": -7.23,
+      "modes_kcal_mol": [
+        -7.23,
+        -7.15,
+        -7.08,
+        -6.98,
+        -6.64,
+        -6.36,
+        -6.19,
+        -6.13,
+        -6.11
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.369,
+      "rank": 5
+    },
+    {
+      "name": "4-hydroxy-2H-pyran-3-carbaldehyde",
+      "docked": true,
+      "best_affinity_kcal_mol": -5.32,
+      "modes_kcal_mol": [
+        -5.32,
+        -5.23,
+        -5.0,
+        -4.93,
+        -4.9,
+        -4.78,
+        -4.76,
+        -4.55,
+        -4.36
+      ],
+      "method": "docking:AutoDock-Vina (vina 1.2.7)",
+      "label": "predicted binding affinity \u2014 NOT a measured Kd/IC50",
+      "phase1_decision": "pass",
+      "qed": 0.521,
+      "rank": 10
+    }
+  ]
+}

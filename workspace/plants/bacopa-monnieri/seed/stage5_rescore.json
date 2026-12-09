@@ -1,0 +1,155 @@
+{
+  "workflow": "5 \u00b7 Screen & rescore (Vina + Vinardo consensus)",
+  "generated_at": "2026-12-09T21:22:50.214679+00:00",
+  "target": {
+    "name": "NEK2 (NIMA-related kinase 2)",
+    "uniprot": "P51955",
+    "pdb_id": "2W5A",
+    "chain": "A",
+    "structure_source": "local 2W5A"
+  },
+  "pocket": {
+    "method": "co-crystal-ligand",
+    "detail": "box on ADP (27 atoms)",
+    "center": [
+      -26.09,
+      11.03,
+      16.49
+    ],
+    "size": [
+      18.0,
+      18.0,
+      18.0
+    ]
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "rescore": "Vinardo",
+    "seed": 42,
+    "exhaustiveness": 8
+  },
+  "honesty": {
+    "scores": "BOTH Vina and Vinardo are predicted docking scores (kcal/mol), not measured",
+    "consensus": "rank = sum of the two per-score ranks; agreement is the signal",
+    "cnn_rescore": "GNINA/DiffDock CNN rescoring needs a GPU \u2014 the upgrade, not faked"
+  },
+  "positive_control": {
+    "name": "ADP (native, control)",
+    "docked": true,
+    "vina_kcal_mol": -7.88,
+    "vinardo_kcal_mol": -4.63,
+    "method": "docking:Vina + rescore:Vinardo (both predicted)"
+  },
+  "ranked": [
+    {
+      "name": "quercetin",
+      "docked": true,
+      "vina_kcal_mol": -8.69,
+      "vinardo_kcal_mol": -5.4,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 1,
+      "rank_vinardo": 2,
+      "consensus_score": 3,
+      "consensus_rank": 1
+    },
+    {
+      "name": "apigenin",
+      "docked": true,
+      "vina_kcal_mol": -8.16,
+      "vinardo_kcal_mol": -5.7,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 3,
+      "rank_vinardo": 1,
+      "consensus_score": 4,
+      "consensus_rank": 2
+    },
+    {
+      "name": "luteolin",
+      "docked": true,
+      "vina_kcal_mol": -8.54,
+      "vinardo_kcal_mol": -5.4,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 2,
+      "rank_vinardo": 3,
+      "consensus_score": 5,
+      "consensus_rank": 3
+    },
+    {
+      "name": "[(1R)-1-Vinylhexyl]beta-D-glucopyranoside",
+      "docked": true,
+      "vina_kcal_mol": -7.23,
+      "vinardo_kcal_mol": -5.21,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 5,
+      "rank_vinardo": 4,
+      "consensus_score": 9,
+      "consensus_rank": 4
+    },
+    {
+      "name": "2-(3,4-dihydroxyphenyl)-ethyl-O-beta-D-glucopyranoside",
+      "docked": true,
+      "vina_kcal_mol": -7.6,
+      "vinardo_kcal_mol": -4.97,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 4,
+      "rank_vinardo": 6,
+      "consensus_score": 10,
+      "consensus_rank": 5
+    },
+    {
+      "name": "(E)-3,4-dimethoxycinnamic acid",
+      "docked": true,
+      "vina_kcal_mol": -6.57,
+      "vinardo_kcal_mol": -5.03,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 6,
+      "rank_vinardo": 5,
+      "consensus_score": 11,
+      "consensus_rank": 6
+    },
+    {
+      "name": "4-hydroxybenzoic acid",
+      "docked": true,
+      "vina_kcal_mol": -6.09,
+      "vinardo_kcal_mol": -4.73,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 7,
+      "rank_vinardo": 7,
+      "consensus_score": 14,
+      "consensus_rank": 7
+    },
+    {
+      "name": "loliolide",
+      "docked": true,
+      "vina_kcal_mol": -5.85,
+      "vinardo_kcal_mol": -4.0,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 8,
+      "rank_vinardo": 9,
+      "consensus_score": 17,
+      "consensus_rank": 8
+    },
+    {
+      "name": "4-hydroxybenzyl alcohol",
+      "docked": true,
+      "vina_kcal_mol": -5.79,
+      "vinardo_kcal_mol": -4.44,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 9,
+      "rank_vinardo": 8,
+      "consensus_score": 17,
+      "consensus_rank": 9
+    },
+    {
+      "name": "4-hydroxy-2H-pyran-3-carbaldehyde",
+      "docked": true,
+      "vina_kcal_mol": -5.32,
+      "vinardo_kcal_mol": -3.81,
+      "method": "docking:Vina + rescore:Vinardo (both predicted)",
+      "rank_vina": 10,
+      "rank_vinardo": 10,
+      "consensus_score": 20,
+      "consensus_rank": 10
+    }
+  ]
+}

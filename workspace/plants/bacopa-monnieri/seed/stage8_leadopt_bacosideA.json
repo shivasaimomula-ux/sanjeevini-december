@@ -1,0 +1,27 @@
+{
+  "workflow": "7 \u00b7 Lead optimisation for delivery (known-actives analoging)",
+  "active": {
+    "name": "bacoside A",
+    "source": "catalogue",
+    "parent_smiles": "CC(C)=CCC[C@](C)(O)[C@H]1C(=O)C[C@]2(C)[C@@H]1CC[C@@H]1[C@@]3(CO)CCC(O[C@@H]4O[C@H](CO)[C@@H](O[C@@H]5OC[C@H](O)[C@H](O)[C@H]5O)[C@H](O)[C@H]4O)C(C)(C)[C@@H]3CC[C@]12C",
+    "inchikey": "LKCTWIIDXXXXAR-CYGHALRTSA-N",
+    "mw": 768.98,
+    "logp": 1.97,
+    "tpsa": 215.8,
+    "qed": 0.118,
+    "esol_logS": -5.19,
+    "pct_absorption": 34.5,
+    "decision": "needs_excipient",
+    "seeded_from": "stage1-library-smiles"
+  },
+  "similarity": "Morgan r=2, 2048-bit Tanimoto",
+  "honesty": {
+    "analogs": "real PubChem compounds, not generated",
+    "delivery": "ESOL/TPSA estimates (workflow #1), not measured",
+    "activity_retention": "inferred from structural similarity, NOT measured",
+    "free_energy": "MM-GB/PBSA and learned physchem (KERMT/MegaMolBART) are the upgrade",
+    "analog_source": "ChEMBL similarity (PubChem merge skipped)"
+  },
+  "analogs_considered": 0,
+  "ranked_analogs": []
+}

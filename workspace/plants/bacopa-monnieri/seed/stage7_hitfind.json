@@ -1,0 +1,131 @@
+{
+  "workflow": "6 \u00b7 Hit-finding end to end (pocket \u2192 Vina \u2192 ADMET branch)",
+  "generated_at": "2026-12-09T21:23:55.352998+00:00",
+  "target": {
+    "name": "NEK2 (NIMA-related kinase 2)",
+    "uniprot": "P51955",
+    "pdb_id": "2W5A",
+    "chain": "A",
+    "structure_source": "local 2W5A"
+  },
+  "pocket": {
+    "method": "co-crystal-ligand",
+    "detail": "box on ADP (27 atoms)"
+  },
+  "engine": {
+    "docking": "AutoDock-Vina (vina 1.2.7)",
+    "seed": 42,
+    "exhaustiveness": 8
+  },
+  "honesty": {
+    "scores": "predicted docking affinity, not measured",
+    "routing": "ADMET branch from workflow #1 (computed physchem + ESOL/TPSA estimates)"
+  },
+  "phase_two": {
+    "formulation_ready": [
+      "quercetin",
+      "luteolin",
+      "apigenin",
+      "2-(3,4-dihydroxyphenyl)-ethyl-O-beta-D-glucopyranoside",
+      "[(1R)-1-Vinylhexyl]beta-D-glucopyranoside",
+      "(E)-3,4-dimethoxycinnamic acid",
+      "4-hydroxybenzoic acid",
+      "4-hydroxybenzyl alcohol",
+      "loliolide",
+      "4-hydroxy-2H-pyran-3-carbaldehyde"
+    ],
+    "needs_excipient": []
+  },
+  "hits": [
+    {
+      "name": "quercetin",
+      "affinity_kcal_mol": -8.71,
+      "admet_decision": "pass",
+      "esol_logS": -2.9,
+      "pct_absorption": 63.7,
+      "qed": 0.434,
+      "rank": 1
+    },
+    {
+      "name": "luteolin",
+      "affinity_kcal_mol": -8.56,
+      "admet_decision": "pass",
+      "esol_logS": -2.99,
+      "pct_absorption": 70.7,
+      "qed": 0.511,
+      "rank": 2
+    },
+    {
+      "name": "apigenin",
+      "affinity_kcal_mol": -8.14,
+      "admet_decision": "pass",
+      "esol_logS": -3.07,
+      "pct_absorption": 77.6,
+      "qed": 0.632,
+      "rank": 3
+    },
+    {
+      "name": "2-(3,4-dihydroxyphenyl)-ethyl-O-beta-D-glucopyranoside",
+      "affinity_kcal_mol": -7.64,
+      "admet_decision": "pass",
+      "esol_logS": -0.5,
+      "pct_absorption": 60.8,
+      "qed": 0.359,
+      "rank": 4
+    },
+    {
+      "name": "[(1R)-1-Vinylhexyl]beta-D-glucopyranoside",
+      "affinity_kcal_mol": -7.17,
+      "admet_decision": "pass",
+      "esol_logS": -1.07,
+      "pct_absorption": 74.7,
+      "qed": 0.369,
+      "rank": 5
+    },
+    {
+      "name": "(E)-3,4-dimethoxycinnamic acid",
+      "affinity_kcal_mol": -6.6,
+      "admet_decision": "pass",
+      "esol_logS": -2.0,
+      "pct_absorption": 89.7,
+      "qed": 0.766,
+      "rank": 6
+    },
+    {
+      "name": "4-hydroxybenzoic acid",
+      "affinity_kcal_mol": -6.19,
+      "admet_decision": "pass",
+      "esol_logS": -1.32,
+      "pct_absorption": 89.2,
+      "qed": 0.61,
+      "rank": 7
+    },
+    {
+      "name": "4-hydroxybenzyl alcohol",
+      "affinity_kcal_mol": -5.79,
+      "admet_decision": "pass",
+      "esol_logS": -1.1,
+      "pct_absorption": 95.0,
+      "qed": 0.583,
+      "rank": 8
+    },
+    {
+      "name": "loliolide",
+      "affinity_kcal_mol": -5.74,
+      "admet_decision": "pass",
+      "esol_logS": -1.95,
+      "pct_absorption": 93.0,
+      "qed": 0.596,
+      "rank": 9
+    },
+    {
+      "name": "4-hydroxy-2H-pyran-3-carbaldehyde",
+      "affinity_kcal_mol": -5.32,
+      "admet_decision": "pass",
+      "esol_logS": -0.9,
+      "pct_absorption": 93.0,
+      "qed": 0.521,
+      "rank": 10
+    }
+  ]
+}

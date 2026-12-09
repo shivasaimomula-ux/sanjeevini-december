@@ -1,0 +1,172 @@
+{
+  "workflow": "7 \u00b7 Lead optimisation for delivery (known-actives analoging)",
+  "active": {
+    "name": "quercetin",
+    "source": "catalogue",
+    "parent_smiles": "O=c1c(O)c(-c2ccc(O)c(O)c2)oc2cc(O)cc(O)c12",
+    "inchikey": "REFJWTPEDVJJIY-UHFFFAOYSA-N",
+    "mw": 302.24,
+    "logp": 1.99,
+    "tpsa": 131.4,
+    "qed": 0.434,
+    "esol_logS": -2.9,
+    "pct_absorption": 63.7,
+    "decision": "pass",
+    "seeded_from": "stage1-library-smiles"
+  },
+  "similarity": "Morgan r=2, 2048-bit Tanimoto",
+  "honesty": {
+    "analogs": "real PubChem compounds, not generated",
+    "delivery": "ESOL/TPSA estimates (workflow #1), not measured",
+    "activity_retention": "inferred from structural similarity, NOT measured",
+    "free_energy": "MM-GB/PBSA and learned physchem (KERMT/MegaMolBART) are the upgrade",
+    "analog_source": "ChEMBL similarity (PubChem merge skipped)"
+  },
+  "analogs_considered": 53,
+  "ranked_analogs": [
+    {
+      "cid": null,
+      "name": "GALANGIN",
+      "similarity": 0.718,
+      "pct_absorption": 77.6,
+      "d_absorption": 13.9,
+      "esol_logS": -3.07,
+      "d_logS": -0.17,
+      "qed": 0.632,
+      "delivery_gain": 11.3,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL165905",
+      "similarity": 0.725,
+      "pct_absorption": 77.6,
+      "d_absorption": 13.9,
+      "esol_logS": -3.27,
+      "d_logS": -0.37,
+      "qed": 0.64,
+      "delivery_gain": 8.4,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL3335732",
+      "similarity": 0.674,
+      "pct_absorption": 76.5,
+      "d_absorption": 12.8,
+      "esol_logS": -3.31,
+      "d_logS": -0.41,
+      "qed": 0.673,
+      "delivery_gain": 6.7,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "KAEMPFERIDE",
+      "similarity": 0.674,
+      "pct_absorption": 74.5,
+      "d_absorption": 10.8,
+      "esol_logS": -3.2,
+      "d_logS": -0.3,
+      "qed": 0.672,
+      "delivery_gain": 6.3,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "KAEMPFEROL",
+      "similarity": 0.784,
+      "pct_absorption": 70.7,
+      "d_absorption": 7.0,
+      "esol_logS": -2.99,
+      "d_logS": -0.09,
+      "qed": 0.546,
+      "delivery_gain": 5.7,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL4639902",
+      "similarity": 0.725,
+      "pct_absorption": 70.7,
+      "d_absorption": 7.0,
+      "esol_logS": -2.99,
+      "d_logS": -0.09,
+      "qed": 0.546,
+      "delivery_gain": 5.7,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "FISETIN",
+      "similarity": 0.659,
+      "pct_absorption": 70.7,
+      "d_absorption": 7.0,
+      "esol_logS": -2.99,
+      "d_logS": -0.09,
+      "qed": 0.511,
+      "delivery_gain": 5.7,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "DATISCETIN",
+      "similarity": 0.634,
+      "pct_absorption": 70.7,
+      "d_absorption": 7.0,
+      "esol_logS": -2.99,
+      "d_logS": -0.09,
+      "qed": 0.546,
+      "delivery_gain": 5.7,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL5197493",
+      "similarity": 0.732,
+      "pct_absorption": 77.6,
+      "d_absorption": 13.9,
+      "esol_logS": -3.47,
+      "d_logS": -0.57,
+      "qed": 0.643,
+      "delivery_gain": 5.4,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL2047498",
+      "similarity": 0.651,
+      "pct_absorption": 77.6,
+      "d_absorption": 13.9,
+      "esol_logS": -3.47,
+      "d_logS": -0.57,
+      "qed": 0.601,
+      "delivery_gain": 5.4,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL556501",
+      "similarity": 0.682,
+      "pct_absorption": 71.3,
+      "d_absorption": 7.6,
+      "esol_logS": -3.18,
+      "d_logS": -0.28,
+      "qed": 0.632,
+      "delivery_gain": 3.4,
+      "balanced_improvement": false
+    },
+    {
+      "cid": null,
+      "name": "CHEMBL3335735",
+      "similarity": 0.725,
+      "pct_absorption": 77.6,
+      "d_absorption": 13.9,
+      "esol_logS": -3.7,
+      "d_logS": -0.8,
+      "qed": 0.642,
+      "delivery_gain": 1.9,
+      "balanced_improvement": false
+    }
+  ]
+}

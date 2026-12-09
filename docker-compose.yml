@@ -1,0 +1,23 @@
+# Sanjeevini — Anantham discovery pipeline web app.
+#
+# The repo is mounted READ-ONLY (:ro) and the app's workspace read-write. The app
+# asserts the repo is at commit 6619852 and write-probes the mount at boot. Point
+# ANANTHAM_REPO_HOST at your local checkout of shivasaimomula-ux/anantham @ 6619852.
+services:
+  sanjeevini:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ${ANANTHAM_REPO_HOST:-../phyto}:/opt/anantham:ro      # read-only pipeline + structures
+      - sanjeevini_workspace:/var/lib/sanjeevini              # read-write runtime output
+    environment:
+      ANANTHAM_REPO: /opt/anantham
+      ANANTHAM_COMMIT: "6619852"
+      WORKSPACE_DIR: /var/lib/sanjeevini
+      MAX_DOCK_WORKERS: "2"
+      PER_LIGAND_TIMEOUT_S: "900"
+    restart: unless-stopped
+
+volumes:
+  sanjeevini_workspace:

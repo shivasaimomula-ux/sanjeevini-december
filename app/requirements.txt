@@ -1,0 +1,7 @@
+# Sanjeevini app layer. The pipeline's own heavy deps (rdkit, vina, openbabel,
+# dimorphite-dl) come from the Anantham ml-service image (Dockerfile.full) that this
+# app is layered onto; they are NOT re-pinned here.
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+requests==2.32.3
+pydantic==2.10.4

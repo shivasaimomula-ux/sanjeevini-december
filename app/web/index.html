@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sanjeevini · Anantham</title>
+<style>
+:root{
+  --bg:#0d1510; --panel:#121c15; --panel2:#17231a; --line:#24352a; --line2:#2f4636;
+  --ink:#e8f0e9; --mut:#9db4a6; --mut2:#6f8a79; --jade:#49b571; --jade-d:#2f8f54;
+  --brass:#c8a24a; --amber:#d99a3a; --red:#d2695f; --blue:#5fa8d9;
+  --chip:#1b2a20; --radius:12px; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+}
+:root[data-theme="light"]{
+  --bg:#f3f6f3; --panel:#ffffff; --panel2:#f7faf7; --line:#e0e8e1; --line2:#d2ddd4;
+  --ink:#16221a; --mut:#4d6355; --mut2:#7d9284; --chip:#eef4ef;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+a{color:var(--jade);text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+
+/* header */
+header{display:flex;align-items:center;gap:14px;padding:10px max(14px,env(safe-area-inset-left));
+  border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
+.brand{display:flex;align-items:baseline;gap:8px;font-weight:700;letter-spacing:.3px}
+.brand .leaf{color:var(--jade)}
+.brand small{font-weight:500;color:var(--mut);letter-spacing:.5px;font-size:11px;text-transform:uppercase}
+.sel{display:flex;align-items:center;gap:6px}
+.sel label{color:var(--mut2);font-size:11px;text-transform:uppercase;letter-spacing:.4px}
+select,.btn{background:var(--panel2);color:var(--ink);border:1px solid var(--line2);
+  border-radius:8px;padding:6px 10px;font-size:13px}
+.btn:hover{border-color:var(--jade)}
+.btn.primary{background:var(--jade-d);border-color:var(--jade-d);color:#fff}
+.spacer{flex:1}
+.pill{font-size:11px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);
+  color:var(--mut);background:var(--chip);white-space:nowrap}
+.pill.ok{color:var(--jade);border-color:#265e3b}
+.pill.ro{color:var(--brass);border-color:#5a4a1f}
+
+/* body split */
+.body{flex:1;display:flex;min-height:0}
+.side{width:230px;border-right:1px solid var(--line);background:var(--panel);overflow:auto;flex-shrink:0}
+.step{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);
+  cursor:pointer;position:relative}
+.step:hover{background:var(--panel2)}
+.step.active{background:var(--panel2)}
+.step.active::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--jade)}
+.step .n{width:22px;height:22px;border-radius:50%;background:var(--chip);border:1px solid var(--line2);
+  display:grid;place-items:center;font-size:11px;color:var(--mut);flex-shrink:0}
+.step.active .n{background:var(--jade-d);color:#fff;border-color:var(--jade-d)}
+.step .nm{flex:1;min-width:0}
+.step .nm b{font-weight:600;font-size:13px;display:block}
+.step .nm span{font-size:11px;color:var(--mut2)}
+.badge{font-size:10px;padding:2px 7px;border-radius:5px;border:1px solid var(--line2);color:var(--mut);text-transform:uppercase;letter-spacing:.3px}
+.badge.cached{color:var(--blue);border-color:#2a4a5e}
+.badge.ready{color:var(--jade);border-color:#265e3b}
+.badge.running{color:var(--amber);border-color:#5a4420}
+.badge.stale{color:var(--brass);border-color:#5a4a1f}
+.badge.empty{color:var(--mut2)}
+.badge.error{color:var(--red);border-color:#5e2a2a}
+
+.main{flex:1;overflow:auto;padding:20px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.stage-head{display:flex;align-items:flex-end;gap:12px;margin-bottom:4px;flex-wrap:wrap}
+.stage-head h1{font-size:20px;margin:0;font-weight:650}
+.stage-head .sub{color:var(--mut);font-size:13px}
+.ranking-chip{font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--brass);
+  border:1px solid #5a4a1f;background:#1f1a0d;padding:2px 7px;border-radius:5px;text-transform:uppercase;cursor:help}
+
+.cards{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;min-width:130px}
+.card .k{font-size:11px;color:var(--mut2);text-transform:uppercase;letter-spacing:.4px}
+.card .v{font-size:24px;font-weight:650;margin-top:3px}
+.card .v small{font-size:13px;color:var(--mut);font-weight:400}
+
+.banner{border-radius:var(--radius);padding:11px 15px;margin:14px 0;font-size:13px;border:1px solid}
+.banner.control{background:#141f18;border-color:#2a4a5e;color:var(--ink)}
+.banner.warn{background:#1f1a0d;border-color:#5a4a1f}
+.banner.red{background:#1f1212;border-color:#5e2a2a}
+.banner b{color:var(--jade)}
+
+table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+th{text-align:left;color:var(--mut2);font-size:11px;text-transform:uppercase;letter-spacing:.4px;
+  padding:8px 10px;border-bottom:1px solid var(--line2);position:sticky;top:0;background:var(--bg)}
+td{padding:8px 10px;border-bottom:1px solid var(--line)}
+tr.clk{cursor:pointer}
+tr.clk:hover td{background:var(--panel2)}
+.mono{font-family:var(--mono);font-size:12px}
+.sm{color:var(--mut);font-size:12px}
+.tag{font-size:10px;padding:2px 6px;border-radius:5px;border:1px solid var(--line2);color:var(--mut)}
+.tag.pass{color:var(--jade);border-color:#265e3b}
+.tag.exc{color:var(--mut);border-color:var(--line2)}
+.safe{font-size:10px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.3px}
+.safe.PASS{color:var(--jade);background:#12251a;border:1px solid #265e3b}
+.safe.FLAGGED{color:var(--amber);background:#20190c;border:1px solid #5a4420}
+.safe.EXCLUDED{color:var(--red);background:#1f1212;border:1px solid #5e2a2a}
+.sect-h{font-size:12px;text-transform:uppercase;letter-spacing:.5px;margin:18px 0 6px;color:var(--mut2)}
+.sect-h.red{color:var(--red)} .sect-h.amber{color:var(--amber)} .sect-h.green{color:var(--jade)}
+
+/* inspector drawer */
+.drawer{position:fixed;top:0;right:0;height:100vh;width:min(440px,92vw);background:var(--panel);
+  border-left:1px solid var(--line2);transform:translateX(100%);transition:transform .22s ease;
+  overflow:auto;z-index:50;box-shadow:-20px 0 50px rgba(0,0,0,.35)}
+.drawer.open{transform:translateX(0)}
+.drawer .dh{display:flex;align-items:center;justify-content:space-between;padding:16px;
+  border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:1}
+.drawer .dh h2{margin:0;font-size:17px}
+.drawer .x{background:none;border:none;color:var(--mut);font-size:22px;line-height:1}
+.dsec{padding:14px 16px;border-bottom:1px solid var(--line)}
+.dsec h3{margin:0 0 9px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--mut2)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:4px 10px;font-size:12.5px}
+.kv .kk{color:var(--mut2)}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.struct{width:100%;height:190px;background:#fff;border-radius:8px;display:grid;place-items:center;overflow:hidden}
+.struct img{max-width:100%;max-height:100%}
+.op{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.op .btn{font-size:12px;padding:5px 9px}
+.footer{padding:9px 14px;border-top:1px solid var(--line);background:var(--panel);
+  font-size:11px;color:var(--mut2);line-height:1.5}
+.empty{padding:40px;text-align:center;color:var(--mut)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.overlay.on{opacity:1;pointer-events:auto}
+.scatter{display:flex;gap:2px;align-items:flex-end;height:30px}
+.scatter i{flex:1;background:var(--jade-d);border-radius:1px 1px 0 0;opacity:.8}
+.notice{font-size:12px;color:var(--mut);margin-top:6px}
+.loader{color:var(--mut);padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><span class="leaf">❧</span> Sanjeevini <small>Anantham discovery pipeline</small></div>
+    <div class="sel"><label>Plant</label><select id="plantSel"></select></div>
+    <div class="sel"><label>Target</label><select id="targetSel"></select></div>
+    <button class="btn" id="newRun">New run</button>
+    <div class="spacer"></div>
+    <span class="pill ro" id="repoPill">repo @…</span>
+    <span class="pill" id="healthPill">health…</span>
+    <button class="btn" id="themeBtn" title="theme">◐</button>
+  </header>
+
+  <div class="body">
+    <nav class="side" id="stepper"></nav>
+    <main class="main" id="main"><div class="loader">Loading…</div></main>
+  </div>
+
+  <div class="footer" id="footer"></div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer"></aside>
+
+<script>
+const API = location.origin + "/api";
+const STAGES = [
+  [1,"Library","LOTUS + resolution"],[2,"ADMET","filter & branch"],
+  [3,"Prepare","target & pocket"],[4,"Docking","AutoDock Vina"],
+  [5,"Rescore","Vinardo consensus"],[6,"Safety","structural alerts"],
+  [7,"Hits","ranked actives"],[8,"Lead-opt","delivery analogs"],
+];
+const S = { plant:null, target:null, run:null, stage:1, index:null, health:null };
+const $ = s => document.querySelector(s);
+const el = (t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const fmt = v => v==null?"—":v;
+async function j(u,o){const r=await fetch(u,o);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||r.status);return r.json();}
+
+const RANK = `<span class="ranking-chip" title="Predicted docking score (kcal/mol) — NOT a measured Kd/IC50, not clinical efficacy. ±~0.6 kcal/mol vs the NEK2 ADP control.">ranking estimate</span>`;
+
+/* ---------- boot ---------- */
+async function boot(){
+  try{ S.health = await j(API+"/health"); }catch(e){ S.health={ok:false}; }
+  $("#repoPill").textContent = "repo @"+(S.health.repo_commit||"?")+" · read-only";
+  const hp=$("#healthPill");
+  hp.textContent = S.health.ok ? ("Vina "+(S.health.vina||"").replace(/[^0-9.]/g,"")+" · ready") : "offline";
+  hp.className = "pill "+(S.health.ok?"ok":"");
+  const plants = await j(API+"/plants");
+  $("#plantSel").innerHTML = plants.map(p=>`<option value="${p.plant_id}">${p.display_name} — ${p.scientific_name}${p.seeded?" ◆":""}</option>`).join("");
+  const targets = await j(API+"/targets");
+  $("#targetSel").innerHTML = targets.map(t=>`<option value="${t.target_id}">${t.name}</option>`).join("");
+  S.plant = plants[0]?.plant_id; S.target = targets[0]?.target_id;
+  $("#footer").innerHTML = S.health.honesty||"";
+  await openOrCreateRun(true);
+}
+
+async function openOrCreateRun(seed){
+  const runs = await j(API+"/runs?plant="+S.plant+"&target="+S.target);
+  if(runs.length && !seed){ S.run = runs[0].run_id; }
+  else{
+    const r = await j(API+"/runs",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({plantId:S.plant,targetId:S.target,seedFrom:"benchmark"})});
+    S.run = r.run_id;
+  }
+  await refreshRun(); selectStage(S.stage);
+}
+
+async function refreshRun(){
+  S.index = await j(API+"/runs/"+S.run);
+  renderStepper();
+}
+
+function stageStatus(sid){
+  const h = S.index?.stages?.[sid];
+  if(!h) return "empty";
+  if(h.status==="stale") return "stale";
+  const src = h.versions?.[h.versions.length-1]?.input_source;
+  return src==="seed" ? "cached" : "ready";
+}
+
+function renderStepper(){
+  const nav=$("#stepper"); nav.innerHTML="";
+  for(const [sid,name,sub] of STAGES){
+    const st=stageStatus(sid);
+    const row=el("div","step"+(sid===S.stage?" active":""));
+    row.innerHTML=`<div class="n">${sid}</div><div class="nm"><b>${name}</b><span>${sub}</span></div>
+      <span class="badge ${st}">${st}</span>`;
+    row.onclick=()=>selectStage(sid);
+    nav.appendChild(row);
+  }
+}
+
+async function selectStage(sid){
+  S.stage=sid; renderStepper();
+  const main=$("#main"); main.innerHTML=`<div class="loader">Loading stage ${sid}…</div>`;
+  if(sid===3){ return renderPrepare(main); }
+  let rec=null;
+  try{ rec = await j(API+"/runs/"+S.run+"/stages/"+sid); }
+  catch(e){ main.innerHTML = emptyStage(sid); return; }
+  renderStage(main, sid, rec.artifact, rec.staleness);
+}
+
+function emptyStage(sid){
+  const [,, ] = STAGES[sid-1];
+  return `<div class="stage-head"><h1>${STAGES[sid-1][1]}</h1></div>
+   <div class="empty">No artifact for this stage yet.<br><br>
+   <button class="btn primary" onclick="runStage(${sid})">Run this stage</button>
+   &nbsp;or load the seeded benchmark via <b>New run</b>.</div>`;
+}
+
+/* ---------- stage renderers ---------- */
+function renderStage(main, sid, a, stale){
+  if(sid===1) return renderLibrary(main,a,stale);
+  if(sid===2) return renderAdmet(main,a,stale);
+  if(sid===4) return renderDock(main,a,stale);
+  if(sid===5) return renderRescore(main,a,stale);
+  if(sid===6) return renderSafety(main,a,stale);
+  if(sid===7) return renderHits(main,a,stale);
+  if(sid===8) return renderLeadopt(main,a,stale);
+}
+
+function head(title, sub, chip){
+  return `<div class="stage-head"><h1>${title}</h1>${chip?RANK:""}<div class="sub">${sub||""}</div></div>`;
+}
+function staleBanner(stale){
+  return (stale&&stale.stale)?`<div class="banner warn">⟳ <b style="color:var(--brass)">Stale</b> — ${stale.reason}. <button class="btn" onclick="runStage(${S.stage})">Re-run from here</button></div>`:"";
+}
+function card(k,v,s){return `<div class="card"><div class="k">${k}</div><div class="v">${v}${s?` <small>${s}</small>`:""}</div></div>`;}
+
+function renderLibrary(main,a,stale){
+  const sp=a.resolution_split||{}; const bc=a.branch_counts||{};
+  let h=head("Compound Library","LOTUS via Wikidata · "+(a.source?.taxon||""));
+  h+=staleBanner(stale);
+  h+=`<div class="cards">
+    ${card("Input",a.input_count)}${card("Resolved",a.resolved_count,"/ "+a.input_count)}
+    ${card("Wikidata",sp.by_wikidata??"—")}${card("CID fallback",sp.by_cid_fallback??0)}
+    ${card("Pass",bc.pass||0)}${card("Needs excipient",bc.needs_excipient||0)}
+    ${card("Excluded",bc.excluded||0)}${card("Unresolved",bc.unresolved||0)}</div>`;
+  h+=`<div class="notice">Physchem ${a.honesty?.physchem||""}; solubility ${a.honesty?.solubility||""}.</div>`;
+  h+=`<table><thead><tr><th>Compound</th><th>CID</th><th>Path</th><th>Refs</th><th>MW</th><th>logP</th><th>TPSA</th><th>QED</th><th>Decision</th></tr></thead><tbody>`;
+  for(const c of a.compounds){
+    const d=c.descriptors||{};
+    const mid = c.inchikey||(c.cid?("cid:"+c.cid):("slug:"+c.name.toLowerCase().replace(/ /g,"-")));
+    h+=`<tr class="clk" onclick="inspect('${mid}')"><td>${c.name}</td><td class="mono">${fmt(c.cid)}</td>
+      <td><span class="tag">${c.resolution_path||c.status}</span></td><td class="sm">${fmt(c.refs)}</td>
+      <td>${fmt(d.mw)}</td><td>${fmt(d.logp)}</td><td>${fmt(d.tpsa)}</td><td>${fmt(d.qed)}</td>
+      <td>${c.decision?`<span class="tag ${c.decision==='pass'?'pass':'exc'}">${c.decision}</span>`:`<span class="tag exc">${c.status}</span>`}</td></tr>`;
+  }
+  main.innerHTML=h+"</tbody></table>";
+}
+
+function renderAdmet(main,a,stale){
+  const comps=(a.compounds||[]).filter(c=>c.status==="ok");
+  const groups={pass:[],needs_excipient:[],excluded:[]};
+  comps.forEach(c=>groups[c.decision]?.push(c));
+  let h=head("ADMET Filtering","ESOL / Lipinski / Veber / Ghose / Egan / Abbott — model estimates");
+  h+=staleBanner(stale);
+  h+=`<div class="cards">${card("Pass",groups.pass.length)}${card("Needs excipient",groups.needs_excipient.length)}${card("Excluded",groups.excluded.length)}</div>`;
+  h+=`<div class="banner control">Boundary (logS cutoff −3.5): compounds within ±0.3 are flagged. The three top passers sit right on it.</div>`;
+  h+=`<table><thead><tr><th>Compound</th><th>ESOL logS</th><th>%ABS</th><th>Sol. class</th><th>Lipinski</th><th>Veber</th><th>Egan</th><th>Decision</th></tr></thead><tbody>`;
+  for(const c of comps.sort((x,y)=>(x.admet.esol_logS)-(y.admet.esol_logS))){
+    const d=c.descriptors,ad=c.admet; const mid=c.inchikey||("cid:"+c.cid);
+    const near = Math.abs(ad.esol_logS+3.5)<=0.3;
+    h+=`<tr class="clk" onclick="inspect('${mid}')"><td>${c.name}${near?' <span class="tag" style="color:var(--brass)">boundary</span>':''}</td>
+      <td>${ad.esol_logS}</td><td>${fmt(ad.pct_absorption)}</td><td class="sm">${ad.solubility_class}</td>
+      <td>${d.passes_lipinski?'✓':'✗'}</td><td>${d.passes_veber?'✓':'✗'}</td><td>${d.passes_egan?'✓':'✗'}</td>
+      <td><span class="tag ${c.decision==='pass'?'pass':'exc'}">${c.decision}</span></td></tr>`;
+  }
+  main.innerHTML=h+"</tbody></table>";
+}
+
+function controlBanner(pc, committed){
+  if(!pc) return "";
+  const fresh = pc.best_affinity_kcal_mol ?? pc.vina_kcal_mol;
+  const d = committed!=null && fresh!=null ? Math.abs(fresh-committed).toFixed(2) : null;
+  const oot = d!=null && d>1.0;
+  return `<div class="banner ${oot?'red':'control'}">Positive control <b>${pc.name||'ADP'}</b>: <b style="color:var(--ink)">${fresh}</b> kcal/mol`
+    +(committed!=null?` (committed ref ${committed}, Δ ${d})`:"")
+    +` — all scores are ranking estimates, ±~0.6 kcal/mol.${oot?' <b style="color:var(--red)">Control out of tolerance — triage only.</b>':''}</div>`;
+}
+
+function renderDock(main,a,stale){
+  let h=head("AutoDock Vina Docking","seed 42 · exhaustiveness 8 · ADP pocket",true);
+  h+=staleBanner(stale)+controlBanner(a.positive_control,-8.23);
+  h+=`<div class="notice">${a.honesty?.scores||""}</div>`;
+  h+=`<table><thead><tr><th>Rank</th><th>Compound</th><th>Best affinity ${RANK}</th><th>Poses</th><th>Phase-1</th><th>QED</th></tr></thead><tbody>`;
+  const rk=(a.ranked||[]).filter(r=>r.docked).sort((x,y)=>x.best_affinity_kcal_mol-y.best_affinity_kcal_mol);
+  rk.forEach((r,i)=>{
+    const modes=(r.modes_kcal_mol||[]).slice(0,9);
+    const mx=Math.min(...modes), mn=Math.max(...modes);
+    const spark=modes.map(m=>`<i style="height:${mn===mx?50:10+80*(mn-m)/(mn-mx)}%"></i>`).join("");
+    h+=`<tr class="clk" onclick="inspect('slug:${r.name.toLowerCase().replace(/ /g,'-')}')"><td class="sm">${i+1}</td><td>${r.name}</td>
+      <td><b>${r.best_affinity_kcal_mol}</b></td><td><div class="scatter" style="width:70px">${spark}</div></td>
+      <td>${r.phase1_decision?`<span class="tag ${r.phase1_decision==='pass'?'pass':'exc'}">${r.phase1_decision}</span>`:'—'}</td><td>${fmt(r.qed)}</td></tr>`;
+  });
+  main.innerHTML=h+"</tbody></table>";
+}
+
+function renderRescore(main,a,stale){
+  let h=head("Vinardo Rescore & Consensus","agreement across two scoring functions is the signal",true);
+  h+=staleBanner(stale)+controlBanner(a.positive_control,-8.23);
+  h+=`<div class="notice">${a.honesty?.consensus||""} · ${a.honesty?.cnn_rescore||""}</div>`;
+  h+=`<table><thead><tr><th>Consensus</th><th>Compound</th><th>Vina ${RANK}</th><th>Vinardo ${RANK}</th><th>rank V</th><th>rank Vd</th></tr></thead><tbody>`;
+  const rk=(a.ranked||[]).filter(r=>r.docked).sort((x,y)=>(x.consensus_rank||99)-(y.consensus_rank||99));
+  for(const r of rk){
+    h+=`<tr class="clk" onclick="inspect('slug:${r.name.toLowerCase().replace(/ /g,'-')}')"><td class="sm">${fmt(r.consensus_rank)}</td><td>${r.name}</td>
+      <td><b>${fmt(r.vina_kcal_mol)}</b></td><td><b>${fmt(r.vinardo_kcal_mol)}</b></td>
+      <td class="sm">${fmt(r.rank_vina)}</td><td class="sm">${fmt(r.rank_vinardo)}</td></tr>`;
+  }
+  main.innerHTML=h+"</tbody></table>";
+}
+
+function renderSafety(main,a,stale){
+  const g=a.gate||{};
+  let h=head("Safety Gate","structural alerts (Benigni–Bossa / Brenk) — before docking");
+  h+=staleBanner(stale);
+  h+=`<div class="cards">${card("Input",g.input)}${card("Excluded",g.excluded_before_docking)}${card("Flagged",g.flagged_but_docked)}${card("Docked",g.docked)}</div>`;
+  h+=`<div class="notice">${a.honesty?.gate||""}</div>`;
+  const sect=(title,cls,rows,dec)=>{
+    if(!rows||!rows.length) return "";
+    let s=`<div class="sect-h ${cls}">${title} · ${rows.length}</div><table><tbody>`;
+    for(const r of rows){
+      s+=`<tr class="clk" onclick="inspect('slug:${r.name.toLowerCase().replace(/ /g,'-')}')"><td><span class="safe ${dec}">${dec}</span></td>
+        <td>${r.name}</td><td class="sm">${(r.alerts||[]).join(", ")}</td><td class="sm">${r.reason||""}</td></tr>`;
+    }
+    return s+"</tbody></table>";
+  };
+  h+=sect("Excluded before docking","red",a.excluded,"EXCLUDED");
+  h+=sect("Flagged — still docked","amber",a.flagged,"FLAGGED");
+  const screen=a.screen||{}; const docked=(screen.ranked||[]).filter(r=>r.docked);
+  if(docked.length){
+    h+=`<div class="sect-h green">Docked survivors · ${docked.length}</div><table><tbody>`;
+    docked.sort((x,y)=>x.best_affinity_kcal_mol-y.best_affinity_kcal_mol).forEach(r=>{
+      h+=`<tr class="clk" onclick="inspect('slug:${r.name.toLowerCase().replace(/ /g,'-')}')"><td><span class="safe PASS">PASS</span></td><td>${r.name}</td><td class="sm">Vina ${r.best_affinity_kcal_mol} ${RANK}</td><td></td></tr>`;
+    });
+    h+="</tbody></table>";
+  }
+  main.innerHTML=h;
+}
+
+function renderHits(main,a,stale){
+  let h=head("Ranked Hits","pocket → Vina → ADMET branch",true);
+  h+=staleBanner(stale);
+  const p2=a.phase_two||{};
+  h+=`<div class="cards">${card("Hits",(a.hits||[]).length)}${card("Formulation-ready",(p2.formulation_ready||[]).length)}${card("Needs excipient",(p2.needs_excipient||[]).length)}</div>`;
+  h+=`<table><thead><tr><th>Rank</th><th>Compound</th><th>Affinity ${RANK}</th><th>%ABS</th><th>logS</th><th>QED</th><th>ADMET</th></tr></thead><tbody>`;
+  for(const r of (a.hits||[])){
+    h+=`<tr class="clk" onclick="inspect('slug:${r.name.toLowerCase().replace(/ /g,'-')}')"><td class="sm">${r.rank}</td><td>${r.name}</td>
+      <td><b>${r.affinity_kcal_mol}</b></td><td>${fmt(r.pct_absorption)}</td><td>${fmt(r.esol_logS)}</td><td>${fmt(r.qed)}</td>
+      <td><span class="tag pass">${r.admet_decision}</span></td></tr>`;
+  }
+  main.innerHTML=h+"</tbody></table>";
+}
+
+function renderLeadopt(main,a,stale){
+  const act=a.active||{};
+  let h=head("Delivery Lead-opt","analog "+(act.name||""),false);
+  h+=staleBanner(stale);
+  h+=`<div class="cards">${card("Parent",act.name||"—")}${card("Analogs considered",a.analogs_considered??0)}${card("Returned",(a.ranked_analogs||[]).length)}</div>`;
+  h+=`<div class="notice">${a.honesty?.activity_retention||""}</div>`;
+  if(!a.ranked_analogs||!a.ranked_analogs.length){
+    h+=`<div class="banner warn">No close structural analogs exist for this ${act.mw>700?'large saponin':'compound'} (MW ${fmt(act.mw)}, TPSA ${fmt(act.tpsa)}). Route to the excipient / bioavailability track — this is a meaningful result, not an error.</div>`;
+    main.innerHTML=h; return;
+  }
+  h+=`<table><thead><tr><th>Analog</th><th>Similarity</th><th>%ABS</th><th>Δ%ABS</th><th>logS</th><th>ΔlogS</th><th>QED</th><th>Delivery gain</th></tr></thead><tbody>`;
+  for(const r of a.ranked_analogs){
+    h+=`<tr><td>${r.name}</td><td>${r.similarity}</td><td>${fmt(r.pct_absorption)}</td><td>${fmt(r.d_absorption)}</td>
+      <td>${fmt(r.esol_logS)}</td><td>${fmt(r.d_logS)}</td><td>${fmt(r.qed)}</td>
+      <td><b style="color:${r.delivery_gain>0?'var(--jade)':'var(--mut)'}">${r.delivery_gain>0?'+':''}${fmt(r.delivery_gain)}</b></td></tr>`;
+  }
+  main.innerHTML=h+"</tbody></table>";
+}
+
+function renderPrepare(main){
+  j(API+"/targets/"+S.target).then(t=>{
+    main.innerHTML=head("Target & Pocket Preparation","structure acquisition → pocket → receptor/ligand prep")
+      +`<div class="cards">${card("Target",t.uniprot)}${card("PDB",t.pdb_id)}${card("Chain",t.chain)}${card("Box ligand",t.box_ligand)}</div>
+      <div class="banner control">Pocket method: <b>${t.pocket_method}</b> — box on the crystallographic ${t.box_ligand}. Receptor: OpenBabel, protonated pH 7.4, rigid → PDBQT. Ligand: RDKit ETKDGv3 seed 42 + MMFF → PDBQT.</div>
+      <div class="notice">${t.note||""}</div>`;
+  });
+}
+
+/* ---------- molecule inspector ---------- */
+async function inspect(molId){
+  const d=$("#drawer"); d.innerHTML=`<div class="loader">Loading…</div>`; openDrawer();
+  let m; try{ m = await j(API+"/runs/"+S.run+"/molecules/"+encodeURIComponent(molId)); }
+  catch(e){ d.innerHTML=`<div class="dh"><h2>Not found</h2><button class="x" onclick="closeDrawer()">×</button></div><div class="dsec">${e.message}</div>`; return; }
+  const de=m.descriptors||{}, ad=m.admet||{}, dk=m.docking||{}, sf=m.safety||{};
+  const img = m.cid ? `<img src="https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/${m.cid}/PNG?image_size=300x200" onerror="this.parentNode.innerHTML='<span class=&quot;sm&quot; style=&quot;color:#999&quot;>no depiction</span>'">` : `<span class="sm" style="color:#999">no CID depiction</span>`;
+  let h=`<div class="dh"><h2>${m.name}</h2><button class="x" onclick="closeDrawer()">×</button></div>`;
+  h+=`<div class="dsec"><div class="struct">${img}</div></div>`;
+  h+=`<div class="dsec"><h3>Identity</h3><div class="kv">
+    <span class="kk">InChIKey</span><span class="mono">${fmt(m.inchikey)}</span>
+    <span class="kk">PubChem CID</span><span>${m.cid?`<a href="https://pubchem.ncbi.nlm.nih.gov/compound/${m.cid}" target="_blank">${m.cid}</a>`:'—'}</span>
+    <span class="kk">Resolution</span><span>${fmt(m.resolution_path)} · ${fmt(m.refs)} refs</span>
+    <span class="kk">SMILES</span><span class="mono" style="word-break:break-all">${fmt(m.parent_smiles)}</span></div></div>`;
+  if(de.mw) h+=`<div class="dsec"><h3>Descriptors <span class="sm">computed:rdkit</span></h3><div class="kv">
+    <span class="kk">MW</span><span>${de.mw}</span><span class="kk">logP</span><span>${de.logp}</span>
+    <span class="kk">HBD / HBA</span><span>${de.hbd} / ${de.hba}</span><span class="kk">TPSA</span><span>${de.tpsa}</span>
+    <span class="kk">Rot. bonds</span><span>${de.rotatable_bonds}</span><span class="kk">QED</span><span>${de.qed}</span></div></div>`;
+  if(ad.esol_logS!=null) h+=`<div class="dsec"><h3>ADMET <span class="ranking-chip">model estimate</span></h3><div class="kv">
+    <span class="kk">ESOL logS</span><span>${ad.esol_logS}</span><span class="kk">%ABS</span><span>${fmt(ad.pct_absorption)}</span>
+    <span class="kk">Solubility</span><span>${ad.solubility_class}</span><span class="kk">Decision</span><span><span class="tag ${m.decision==='pass'?'pass':'exc'}">${m.decision}</span></span></div>
+    <div class="chips">${(ad.liabilities||[]).map(l=>`<span class="tag" style="color:var(--amber)">${l}</span>`).join("")}</div></div>`;
+  if(dk.vina_best!=null||dk.vinardo!=null) h+=`<div class="dsec"><h3>Docking ${RANK}</h3><div class="kv">
+    <span class="kk">Vina best</span><span><b>${fmt(dk.vina_best)}</b> kcal/mol</span>
+    <span class="kk">Vinardo</span><span>${fmt(dk.vinardo)}</span>
+    <span class="kk">Consensus rank</span><span>${fmt(dk.consensus_rank)}</span>
+    <span class="kk">vs control</span><span>Δ ${fmt(dk.delta_vs_control)} (control ${fmt(dk.control)}, ref ${fmt(dk.control_committed_ref)})</span></div>
+    <div class="notice">${dk.label||""}</div></div>`;
+  h+=`<div class="dsec"><h3>Safety</h3><span class="safe ${sf.decision||'PASS'}">${sf.decision||'PASS'}</span>
+    ${sf.alerts&&sf.alerts.length?`<div class="chips">${sf.alerts.map(x=>`<span class="tag" style="color:var(--amber)">${x}</span>`).join("")}</div>`:''}
+    ${sf.reason?`<div class="notice">${sf.reason}</div>`:''}</div>`;
+  if(m.lineage&&m.lineage.length) h+=`<div class="dsec"><h3>Stage lineage</h3>${m.lineage.map(l=>`<div class="sm" style="padding:3px 0;cursor:pointer" onclick="selectStage(${l.stage});closeDrawer()">▸ Stage ${l.stage} · ${l.name} ${l.value?('· '+l.value):''}${l.rank?(' · rank '+l.rank):''}${l.decision?('· '+l.decision):''}</div>`).join("")}</div>`;
+  h+=`<div class="dsec"><h3>Single-molecule ops</h3><div class="op">
+    <button class="btn" onclick="molOp('${molId}',4,16)">Dock @ exh 16</button>
+    <button class="btn" onclick="molOp('${molId}',5,8)">Rescore</button>
+    <button class="btn" onclick="molOp('${molId}',6,8)">Safety-check</button></div>
+    <div class="notice" id="opNote"></div></div>`;
+  d.innerHTML=h;
+}
+function molOp(mid,sid,exh){ $("#opNote").textContent="Single-molecule ops queue a real Vina job on the compute host (exhaustiveness "+exh+"). Available when the app runs against the full docking image."; }
+
+function openDrawer(){$("#drawer").classList.add("open");$("#overlay").classList.add("on");}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#overlay").classList.remove("on");}
+$("#overlay").onclick=closeDrawer;
+
+async function runStage(sid){
+  try{
+    const r=await fetch(API+"/runs/"+S.run+"/stages/"+sid+"/run",{method:"POST",headers:{"content-type":"application/json"},
+      body:JSON.stringify({params:{exhaustiveness:8,dock_scope:"admet_pass"}})});
+    const {jobId}=await r.json();
+    $("#main").innerHTML=`<div class="loader">Running stage ${sid} (job ${jobId})… docking is real compute; this can take minutes.</div>`;
+    poll(jobId,sid);
+  }catch(e){ alert(e.message); }
+}
+async function poll(jobId,sid){
+  const t=setInterval(async()=>{
+    const s=await j(API+"/jobs/"+jobId);
+    if(s.status==="done"){ clearInterval(t); await refreshRun(); selectStage(sid); }
+    else if(s.status==="error"){ clearInterval(t); $("#main").innerHTML=`<div class="banner red">Job failed: ${s.error?.split("\\n")[0]}</div>`; }
+  },1500);
+}
+
+/* ---------- controls ---------- */
+$("#plantSel").onchange=e=>{S.plant=e.target.value;openOrCreateRun(true);};
+$("#targetSel").onchange=e=>{S.target=e.target.value;openOrCreateRun(true);};
+$("#newRun").onclick=()=>openOrCreateRun(true);
+$("#themeBtn").onclick=()=>{const r=document.documentElement;r.dataset.theme=r.dataset.theme==="light"?"dark":"light";};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")closeDrawer();
+  if(e.key>="1"&&e.key<="8")selectStage(+e.key);
+});
+boot().catch(e=>$("#main").innerHTML=`<div class="banner red">Boot failed: ${e.message}. Is the API running?</div>`);
+</script>
+</body>
+</html>
