@@ -1,0 +1,43 @@
+# Sanjeevini image for Render (and any host without a read-only bind mount).
+#
+# Difference from ./Dockerfile: that one expects the Anantham repo to be bind-mounted
+# read-only at runtime (docker-compose `:ro`). Render has no host bind mounts, so here
+# an entrypoint clones the pinned Anantham checkout onto the persistent disk, locks it
+# read-only (root-owned, a-w), and runs the web process as a NON-root user — which is
+# what actually makes the pipeline tree unwritable to the app, re-creating the `:ro`
+# guarantee the app was designed around. Nothing is ever copied from the repo into this
+# image, so the image stays independent of the pinned commit's working tree.
+FROM python:3.12-slim
+
+# system deps: AutoDock Vina (built via the `vina` wheel) + OpenBabel + git for the
+# runtime clone + gosu to drop privileges in the entrypoint.
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      git g++ swig libboost-all-dev libopenbabel-dev openbabel gosu ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /srv/sanjeevini
+
+# pipeline heavy deps (match the Anantham ml-service full image) + app layer
+RUN pip install --no-cache-dir \
+      rdkit==2024.9.4 dimorphite-dl vina openbabel-wheel \
+      fastapi==0.115.6 "uvicorn[standard]==0.34.0" requests==2.32.3 pydantic==2.10.4
+
+COPY app /srv/sanjeevini/app
+COPY deploy/render-entrypoint.sh /usr/local/bin/render-entrypoint.sh
+RUN chmod +x /usr/local/bin/render-entrypoint.sh \
+    && useradd --create-home --uid 10001 --shell /usr/sbin/nologin app
+
+# ANANTHAM_REPO and WORKSPACE_DIR both live on the Render persistent disk so the clone
+# is done once and survives restarts. The entrypoint keeps the repo subtree read-only
+# and the other workspace subdirs writable by the app user.
+ENV ANANTHAM_REPO=/var/lib/sanjeevini/anantham \
+    ANANTHAM_COMMIT=6619852 \
+    ANANTHAM_REPO_SLUG=shivasaimomula-ux/anantham \
+    WORKSPACE_DIR=/var/lib/sanjeevini \
+    PYTHONPYCACHEPREFIX=/var/lib/sanjeevini/tmp/.pycache \
+    PYTHONPATH=/var/lib/sanjeevini/anantham/ml-service \
+    PORT=8000
+
+EXPOSE 8000
+WORKDIR /srv/sanjeevini/app
+ENTRYPOINT ["/usr/local/bin/render-entrypoint.sh"]

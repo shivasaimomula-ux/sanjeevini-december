@@ -1,0 +1,51 @@
+# Render Blueprint for Sanjeevini — the Anantham discovery-pipeline web app.
+# Docs: https://render.com/docs/blueprint-spec
+#
+# One-time setup, after pushing this file:
+#   1. Render dashboard -> New -> Blueprint -> pick shivasaimomula-ux/sanjeevini-december.
+#   2. When prompted, set the single secret:
+#        ANANTHAM_CLONE_TOKEN = a GitHub token (fine-grained or classic) with
+#        READ-ONLY "Contents" access to shivasaimomula-ux/anantham.
+#      It is never committed; Render stores it encrypted and injects it at runtime.
+#   3. Apply. First boot clones the pinned pipeline onto the persistent disk (a few
+#      minutes); every later boot reuses the cached clone and starts fast.
+#
+# Read-only guarantee: Render has no host bind mounts, so the pipeline is cloned at the
+# pinned commit, locked a-w and owned by root, while the web process runs as a non-root
+# user. The app's boot-time write-probe therefore reports the repo as read-only — the
+# same guarantee docker-compose gets from `:ro`.
+services:
+  - type: web
+    name: sanjeevini
+    runtime: docker
+    repo: https://github.com/shivasaimomula-ux/sanjeevini-december
+    branch: main
+    dockerfilePath: ./Dockerfile.render
+    dockerContext: .
+    plan: standard            # docking is CPU-heavy; starter (0.5 CPU) is too small
+    region: oregon            # change to the region nearest you
+    healthCheckPath: /api/health
+    autoDeploy: false         # deploy on demand, not on every push to main
+    disk:
+      name: sanjeevini-data
+      mountPath: /var/lib/sanjeevini   # holds both the cached pipeline clone and all runtime output
+      sizeGB: 10
+    envVars:
+      - key: ANANTHAM_REPO
+        value: /var/lib/sanjeevini/anantham
+      - key: ANANTHAM_COMMIT
+        value: "6619852"
+      - key: ANANTHAM_REPO_SLUG
+        value: shivasaimomula-ux/anantham
+      - key: WORKSPACE_DIR
+        value: /var/lib/sanjeevini
+      - key: PYTHONPYCACHEPREFIX
+        value: /var/lib/sanjeevini/tmp/.pycache
+      - key: MAX_DOCK_WORKERS
+        value: "2"
+      - key: PER_LIGAND_TIMEOUT_S
+        value: "900"
+      # Set in the dashboard — a GitHub token with read-only Contents access to the
+      # private Anantham repo. Never hard-code it here.
+      - key: ANANTHAM_CLONE_TOKEN
+        sync: false
